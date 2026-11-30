@@ -8,10 +8,18 @@
   <link rel="canonical" href="https://cadence.coursion.studio/" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="icon-256.png" />
-  <link rel="stylesheet" href="stage.css?v=1d5ceac846" />
-  <link rel="stylesheet" href="cadence.css?v=r3" />
-  <link rel="stylesheet" href="panel.css?v=2" />
-  <link rel="stylesheet" href="home.css?v=r3" />
+  <script>
+    (function () {
+      var h = document.documentElement; h.classList.add("js");
+      var s = null; try { s = localStorage.getItem("cadence-theme"); } catch (e) {}
+      h.setAttribute("data-theme", s === "light" || s === "dark" ? s : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      if (/[?&]static\b/.test(location.search)) h.classList.add("static");
+    })();
+  </script>
+  <link rel="stylesheet" href="site.css?v=r4" />
+  <link rel="stylesheet" href="panel.css?v=r4" />
+  <link rel="stylesheet" href="demos.css?v=r4" />
+  <link rel="stylesheet" href="tour.css?v=r5" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cadence.coursion.studio/" />
   <meta property="og:title" content="Cadence — Always know what’s next" />
@@ -22,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cadence — Always know what’s next" />
   <meta name="twitter:description" content="A free, native calendar for Mac and iPhone. Answer invitations in place and join every meeting on time." />
-  <meta name="theme-color" content="#0B0A0C" />
+  <meta name="theme-color" content="#1B181D" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,81 +48,54 @@
     "publisher": { "@type": "Organization", "name": "Coursion Studio" }
   }
   </script>
-  <script>document.documentElement.classList.add("js");window.__rv=setTimeout(function(){document.documentElement.classList.add("reveal-all")},4000);</script>
-  <script defer src="palettes.js?v=23e8e6f854"></script>
-  <script>
-    window.STAGE = { palette: "cadence" };
-  </script>
-  <script defer src="stage.js?v=bda7026e0e"></script>
-  <script defer src="cadence.js?v=r3"></script>
-  <script defer src="panel.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#features">Skip to the features</a>
 
-  <header class="hero reveal">
+  <div class="bar">
     <div class="container">
-      <nav class="top" aria-label="Main">
-        <a class="brand" href="./"><img src="icon-256.png" alt="" width="26" height="26" /><span>Cadence</span></a>
-        <div class="links">
-          <a href="#features">Features</a>
-          <a href="#try">Try it</a>
-          <a href="support.html">Support</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a class="keep" href="#download">Download</a>
-        </div>
+      <a class="brand" href="./"><img src="icon-256.png" alt="" width="26" height="26" /><span>Cadence</span></a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#try">Try it</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
+      <div class="bar-act">
+        <button type="button" class="tt" aria-pressed="false" aria-label="Switch to the Day theme">
+          <span class="knob" aria-hidden="true">
+            <svg class="moon" viewBox="0 0 16 16"><path d="M12.8 10.2A5.2 5.2 0 0 1 5.8 3.2a5.2 5.2 0 1 0 7 7z"/></svg>
+            <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          </span>
+          <span class="lbl" hidden>Night</span>
+        </button>
+        <a class="btn primary sm" href="#download">Download</a>
+      </div>
+    </div>
+  </div>
 
+  <header class="hero a">
+    <div class="container">
       <div class="hero-grid">
         <div class="hero-text">
-          <h1 class="rise">Always know what’s&nbsp;next.</h1>
-          <p class="sub rise" style="--d:.06s">A free, native calendar for Mac and iPhone. Answer invitations in place and join on time.</p>
-          <div class="dl-row rise" style="--d:.12s">
-            <a class="btn primary dl" href="https://github.com/Coursion-Studio/cadence-release/releases/latest/download/Cadence.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+          <h1>Always know what’s&nbsp;next.</h1>
+          <p class="sub">A free, native calendar for Mac and iPhone. Answer invitations in place and join on time.</p>
+          <div class="dl-row">
+            <a class="btn primary dl" href="https://github.com/Coursion-Studio/cadence-release/releases/latest/download/Cadence.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
             <button type="button" class="brew" data-cmd="brew install --cask coursion-studio/tap/cadence" aria-label="Copy the Homebrew install command"><span class="brew-pr" aria-hidden="true">$</span><code>brew install --cask coursion-studio/tap/cadence</code><span class="brew-state" aria-live="polite">Copy</span></button>
           </div>
-          <div class="rise" style="--d:.14s"><div class="store-row"><a class="btn outline store" data-store="mac" aria-disabled="true" role="link" aria-label="Mac App Store, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.6 7.5 14.8 16.5M14.4 7.5 9.2 16.5M7 13.6h10"/></svg><span class="st-tx"><small class="soon">Coming soon</small><span>Mac App Store</span></span></a><a class="btn outline store" data-store="iphone" aria-disabled="true" role="link" aria-label="App Store for iPhone, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5.5h3"/></svg><span class="st-tx"><small class="soon">Coming soon</small><span>App Store (iPhone)</span></span></a></div></div>
-          <p class="dl-meta rise" style="--d:.16s">1.2.0 · macOS 26+ · Free</p>
+          <div class="store-row">
+            <a class="btn outline store" aria-disabled="true" role="link" aria-label="Mac App Store, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.6 7.5 14.8 16.5M14.4 7.5 9.2 16.5M7 13.6h10"/></svg><span class="st-tx"><small class="soon">Coming soon</small><span>Mac App Store</span></span></a>
+            <a class="btn outline store" aria-disabled="true" role="link" aria-label="App Store for iPhone, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5.5h3"/></svg><span class="st-tx"><small class="soon">Coming soon</small><span>App Store (iPhone)</span></span></a>
+          </div>
+          <p class="dl-meta">1.2.0 · macOS 26+ · Free · Night and Day themes</p>
         </div>
 
-        <div class="hd rise" style="--d:.1s" role="group" aria-label="A working copy of the Cadence menu bar panel. Click a day, an event or the menu bar item.">
-          <div class="hd-wall" aria-hidden="true">
-            <svg class="hd-hills" viewBox="0 0 800 220" preserveAspectRatio="none"><path class="hl1" d="M0 120 C140 60 260 70 400 110 S660 150 800 90 V220 H0z"/><path class="hl2" d="M0 170 C160 120 320 130 460 160 S700 190 800 150 V220 H0z"/></svg>
-          </div>
-          <div class="hd-bar">
-            <span class="hd-bar-l" aria-hidden="true"><i class="hd-apple"></i><b>Cadence</b><i style="width:26px"></i><i style="width:30px"></i><i style="width:24px"></i></span>
-            <span class="hd-bar-r">
-              <i class="hd-ico" aria-hidden="true"></i><i class="hd-ico" aria-hidden="true"></i>
-              <button type="button" class="hd-item on" aria-expanded="true" aria-label="Design review in 20 minutes. Show or hide the panel.">
-                <b>Design review</b> <span class="hd-in">in <span class="rl" data-roll="left"><span>20</span></span>m</span> <span class="hd-sep">·</span> <b>10:4<span class="rl" data-roll="min"><span>0</span></span></b>
-              </button>
-            </span>
-          </div>
-          <div class="hd-drop">
-            <div class="pn" tabindex="-1" aria-label="Cadence panel">
-              <div class="pn-pages">
-                <div class="pn-main">
-                  <div class="pn-top">
-                    <div class="pn-head">
-                      <button type="button" class="pn-month">October 2026<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
-                      <button type="button" class="pn-todaypill" data-act="today" hidden>Today</button>
-                      <span class="pn-tools">
-                        <button type="button" data-act="prev" aria-label="Previous day"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-                        <button type="button" data-act="next" aria-label="Next day"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-                        <button type="button" aria-label="Search"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.3"/><path d="m10.3 10.3 3.4 3.4"/></svg></button>
-                        <button type="button" aria-label="New event"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.8v10.4M2.8 8h10.4"/></svg></button>
-                        <button type="button" aria-label="Settings"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.1"/><circle cx="8" cy="8" r="4.6"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M3.5 12.5l1.3-1.3M11.2 4.8l1.3-1.3"/></svg></button>
-                      </span>
-                    </div>
-                    <div class="pn-strip"></div>
-                    <button type="button" class="pn-ctx"></button>
-                  </div>
-                  <div class="pn-agenda"><div class="pn-agenda-in"></div></div>
-                </div>
-                <div class="pn-sub"></div>
-              </div>
-            </div>
+        <div class="hs" role="group" aria-label="A short tour of Cadence: the countdown and Join, replying to an invitation, quick add, the week view with a double-booking, reminders beside meetings, and the iPhone app.">
+          <div class="hd tour" aria-hidden="true"></div>
+          <div class="hs-foot">
+            <div class="tr" role="tablist" aria-label="Tour chapters"></div>
+            <div class="tc"><span class="tc-n">01 / 06</span><div class="tc-in"><b class="tc-t">Next meeting, one-click Join</b><p class="tc-l">The menu bar counts down. At five minutes the panel opens on the meeting, and Join leads the card.</p></div></div>
           </div>
         </div>
       </div>
@@ -122,39 +103,41 @@
   </header>
 
   <main>
-    <section id="features" class="ft-sec reveal" aria-labelledby="features-title">
+        <section id="features" class="sec" aria-labelledby="features-title">
       <div class="container">
-        <h2 id="features-title" class="rise">Your whole day, in one calm place.</h2>
+        <div class="sec-head">
+          <span class="eyebrow">Live, not screenshots</span>
+          <h2 id="features-title">Your whole day, in one calm place.</h2>
+          <p>Every tile below is Cadence itself, rebuilt for the page. It runs on its own, you can click into it, and it follows the Night and Day themes exactly like the app.</p>
+        </div>
         <ul class="ft-grid">
-          <li class="ft rise">
-            <div class="ft-art ft-art-reply"><img src="shots/reply.webp" width="900" height="390" loading="lazy" alt="Accept, Maybe and Decline buttons under Launch kickoff, with Reply with a note." /></div>
+          <li class="ft">
+            <div class="ft-art"><div class="dm" data-demo="reply" aria-hidden="true"></div></div>
             <h3>Answer invites in place</h3>
-            <p>Accept, Maybe or Decline, with undo.</p>
+            <p>Accept, Maybe or Decline, with eight seconds to undo.</p>
           </li>
-          <li class="ft rise" style="--d:.04s">
-            <div class="ft-art ft-art-prep"><img src="shots/prep-card.webp?v=d54884dc61" width="719" height="949" loading="lazy" alt="The pre-meeting card with a Join Google Meet button and who is coming." /></div>
+          <li class="ft">
+            <div class="ft-art"><div class="dm" data-demo="join" aria-hidden="true"></div></div>
             <h3>Next meeting, one-click Join</h3>
-            <p>A countdown in the menu bar.</p>
+            <p>A countdown in the menu bar, then Join leads the card.</p>
           </li>
-          <li class="ft rise" style="--d:.08s">
-            <div class="ft-art ft-art-life"><img src="shots/agenda.webp?v=cd857073a3" width="1600" height="1000" loading="lazy" alt="The agenda with reminders beside the day’s meetings." /></div>
+          <li class="ft">
+            <div class="ft-art"><div class="dm" data-demo="life" aria-hidden="true"></div></div>
             <h3>Work and life together</h3>
             <p>Reminders, birthdays and weather beside meetings.</p>
           </li>
-          <li class="ft rise">
-            <div class="ft-art ft-art-phone"><img src="shots/iphone-inbox.webp?v=ce338b55f8" width="400" height="870" loading="lazy" alt="Cadence’s Today screen on iPhone." /></div>
+          <li class="ft">
+            <div class="ft-art"><div class="dm" data-demo="phone" aria-hidden="true"></div></div>
             <h3>On iPhone too</h3>
             <p>Today, inbox and widgets. Coming soon.</p>
           </li>
-          <li class="ft rise" style="--d:.04s">
-            <div class="ft-art ft-art-acc" aria-hidden="true">
-              <span>Google</span><span>Microsoft 365</span><span>iCloud</span><span>Fastmail</span><span>Nextcloud</span><span>CalDAV</span>
-            </div>
+          <li class="ft">
+            <div class="ft-art"><div class="dm" data-demo="accounts" aria-hidden="true"></div></div>
             <h3>The accounts you have</h3>
             <p>Replies go through your own provider.</p>
           </li>
-          <li class="ft rise" style="--d:.08s">
-            <div class="ft-art ft-art-priv" aria-hidden="true"><b>0</b><span>servers in between</span></div>
+          <li class="ft">
+            <div class="ft-art"><div class="dm" data-demo="privacy" aria-hidden="true"></div></div>
             <h3>Private by design</h3>
             <p>No account, no tracking. <a href="privacy.html">Privacy</a></p>
           </li>
@@ -162,13 +145,13 @@
       </div>
     </section>
 
-    <section id="try" class="sec reveal" data-stage="inbox" aria-labelledby="inbox-title">
+    <section id="try" class="sec" data-stage="inbox" aria-labelledby="inbox-title">
       <div class="container">
         <div class="sec-head center">
-          <h2 id="inbox-title" class="rise">Try it.</h2>
-          <p class="hint rise" style="--d:.06s">Click a reply, or press <span class="combo"><kbd>A</kbd> <kbd>M</kbd> <kbd>D</kbd></span>.</p>
+          <h2 id="inbox-title">Try it.</h2>
+          <p class="hint">Click a reply, or press <span class="combo"><kbd>A</kbd> <kbd>M</kbd> <kbd>D</kbd></span>.</p>
         </div>
-        <div class="ibx rise" role="group" aria-label="A demo invitation inbox">
+        <div class="ibx" role="group" aria-label="A demo invitation inbox">
           <div class="ibx-head">
             <span class="ibx-label">Needs reply</span>
             <span class="ibx-count" aria-live="polite">3</span>
@@ -177,38 +160,41 @@
           <ul class="ibx-list" role="listbox" aria-label="Invitations"></ul>
           <div class="ibx-done">
             <p>All answered.</p>
-            <button type="button" class="ibx-reset">Bring them back</button>
+            <button type="button" class="btn outline sm ibx-reset">Bring them back</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="download" class="get-band reveal" aria-labelledby="dl-title">
+    <section id="download" class="get-band" aria-labelledby="dl-title">
       <div class="container">
-        <img class="get-icon rise" src="icon-256.png" alt="" width="72" height="72" loading="lazy" />
-        <h2 id="dl-title" class="rise" style="--d:.04s">Get Cadence for Mac.</h2>
-        <div class="dl-row rise" style="--d:.08s">
-          <a class="btn primary dl" href="https://github.com/Coursion-Studio/cadence-release/releases/latest/download/Cadence.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+        <img class="get-icon" src="icon-256.png" alt="" width="72" height="72" />
+        <h2 id="dl-title">Get Cadence for Mac.</h2>
+        <div class="dl-row">
+          <a class="btn primary dl" href="https://github.com/Coursion-Studio/cadence-release/releases/latest/download/Cadence.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
           <button type="button" class="brew" data-cmd="brew install --cask coursion-studio/tap/cadence" aria-label="Copy the Homebrew install command"><span class="brew-pr" aria-hidden="true">$</span><code>brew install --cask coursion-studio/tap/cadence</code><span class="brew-state" aria-live="polite">Copy</span></button>
         </div>
-        <div class="rise" style="--d:.1s"><div class="store-row center"><a class="btn outline store" data-store="mac" aria-disabled="true" role="link" aria-label="Mac App Store, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.6 7.5 14.8 16.5M14.4 7.5 9.2 16.5M7 13.6h10"/></svg><span class="st-tx"><small class="soon">Coming soon</small><span>Mac App Store</span></span></a><a class="btn outline store" data-store="iphone" aria-disabled="true" role="link" aria-label="App Store for iPhone, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5.5h3"/></svg><span class="st-tx"><small class="soon">Coming soon</small><span>App Store (iPhone)</span></span></a></div></div>
-        <p class="dl-meta rise" style="--d:.12s">1.2.0 · macOS 26+ · Free · Updates itself</p>
+        <p class="dl-meta">1.2.0 · macOS 26+ · Free · Updates itself</p>
       </div>
     </section>
   </main>
 
-  <div class="container">
-    <footer>
+  <footer>
+    <div class="container">
       <div class="links">
         <a href="#download">Download</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="mailto:support@coursion.studio">Contact</a>
-        <a href="https://x.com/kuraydev" target="_blank" rel="noopener">@kuraydev</a>
       </div>
       <div>© 2026 Coursion Studio · Made in SwiftUI</div>
-    </footer>
-  </div>
+    </div>
+  </footer>
+
+  <script src="theme.js?v=r4"></script>
+  <script src="tour.js?v=r5"></script>
+  <script src="demos.js?v=r4"></script>
+  <script src="site.js?v=r4"></script>
 </body>
 </html>

@@ -8,29 +8,44 @@
   <link rel="canonical" href="https://cadence.coursion.studio/privacy.html" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="icon-256.png" />
-  <link rel="stylesheet" href="stage.css?v=1d5ceac846" />
-  <link rel="stylesheet" href="cadence.css?v=c683698096" />
-  <meta name="theme-color" content="#0B0A0C" />
-  <script>document.documentElement.classList.add("js");window.__rv=setTimeout(function(){document.documentElement.classList.add("reveal-all")},4000);</script>
-  <script defer src="palettes.js?v=23e8e6f854"></script>
-  <script>window.STAGE = { palette: "cadence" };</script>
-  <script defer src="stage.js?v=bda7026e0e"></script>
+  <link rel="stylesheet" href="site.css?v=r4" />
+  <link rel="stylesheet" href="demos.css?v=r4" />
+  <meta name="theme-color" content="#1B181D" />
+  <script>
+    (function () {
+      var h = document.documentElement; h.classList.add("js");
+      var s = null; try { s = localStorage.getItem("cadence-theme"); } catch (e) {}
+      h.setAttribute("data-theme", s === "light" || s === "dark" ? s : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      if (/[?&]static/.test(location.search)) h.classList.add("static");
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="legal-wrap">
-    <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i></div>
+  <div class="bar">
     <div class="container">
-      <nav class="top" aria-label="Main">
-        <a class="brand" href="./"><img src="icon-256.png" alt="" width="26" height="26" /><span>Cadence</span></a>
-        <div class="links">
-          <a href="./#inbox">Tour</a>
-          <a href="./#features">Features</a>
-          <a href="support.html">Support</a>
-          <a class="keep" href="./#download">Download</a>
-        </div>
+      <a class="brand" href=""><img src="icon-256.png" alt="" width="26" height="26" /><span>Cadence</span></a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#try">Try it</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
+      <div class="bar-act">
+        <button type="button" class="tt" aria-pressed="false" aria-label="Switch to the Day theme">
+          <span class="knob" aria-hidden="true">
+            <svg class="moon" viewBox="0 0 16 16"><path d="M12.8 10.2A5.2 5.2 0 0 1 5.8 3.2a5.2 5.2 0 1 0 7 7z"/></svg>
+            <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          </span>
+          <span class="lbl" hidden>Night</span>
+        </button>
+        <a class="btn primary sm" href="#download">Download</a>
+      </div>
+    </div>
+  </div>
 
+  <div class="legal-wrap">
+    <div class="container">
       <main id="main" class="legal">
         <div class="legal-head">
           <p class="eyebrow">Legal · Privacy</p>
@@ -185,5 +200,6 @@
       <div>© 2026 Coursion Studio</div>
     </footer>
   </div>
+  <script src="theme.js?v=r4"></script>
 </body>
 </html>
