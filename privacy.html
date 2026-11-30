@@ -50,7 +50,7 @@
         <div class="legal-head">
           <p class="eyebrow">Legal · Privacy</p>
           <h1>Privacy Policy</h1>
-          <span class="updated">Last updated 16 October 2026</span>
+          <span class="updated">Last updated 30 November 2026</span>
           <p class="lede">Cadence is a calendar app for Mac and iPhone made by Coursion Studio. It reads the calendars already on your device and, when you answer an invitation, sends that reply straight from your device to Google, Microsoft or iCloud. There is no Coursion server, no Cadence account, no analytics and no advertising. This page lists everything Cadence touches and why.</p>
         </div>
 
@@ -59,6 +59,7 @@
           <ol>
             <li><a href="#calendars">Calendars on your device</a></li>
             <li><a href="#google">Google Calendar</a></li>
+            <li><a href="#plan">Plan my day and Anthropic</a></li>
             <li><a href="#microsoft">Microsoft 365 and Outlook</a></li>
             <li><a href="#icloud">iCloud Calendar</a></li>
             <li><a href="#storage">Where data is kept</a></li>
@@ -83,7 +84,7 @@
 
           <section>
             <h2 id="google">Google Calendar</h2>
-            <p>Linking a Google account is optional and only needed to answer Google invitations from inside Cadence. You sign in on Google’s own page; Cadence receives an OAuth token and requests one scope:</p>
+            <p>Linking a Google account is optional, and Cadence works fully without it. You sign in on Google’s own page; Cadence receives an OAuth token. When you link an account, Cadence reads that account’s calendar list and events (Google Calendar API scopes <code>calendar.readonly</code> or <code>calendar</code>, and the calendar list) straight from your device, so they appear in Cadence beside your other calendars. The events are kept in a cache on your device, are not sent to Coursion Studio or anyone else, and are removed when you unlink the account. To answer an invitation Cadence uses one scope:</p>
             <table>
               <tr><th>Scope</th><th>What Cadence does with it</th></tr>
               <tr><td><code>https://www.googleapis.com/auth/calendar.events</code></td><td>When you press Accept, Maybe or Decline, Cadence looks up that one event in your primary calendar by its iCalendar UID and updates <em>your own</em> response status, with the note you typed if any. It does not create, move or delete events, and it does not change anyone else’s response.</td></tr>
@@ -95,7 +96,14 @@
             <p>If you add an Exchange account, Cadence sends your username and password only to the Exchange server you entered, over https, to send your replies. The password is stored in the Keychain.</p>
             <p>If you add a CalDAV account (Fastmail, Nextcloud, Zoho, Synology, mailbox.org or any other CalDAV server), Cadence sends your username and app password only to the server you entered, over https, to find your calendars and send your replies. The password is stored in the Keychain and never leaves your device otherwise. Cadence looks up your email domain's public DNS records to find the server. Nothing goes through a Coursion server.</p>
             <p>Cadence also asks for your Google account's email address (scope <code>userinfo.email</code>) so it can show which account is linked and match invitations to it. The address stays on your device.</p>
-            <p>Requests go directly from your device to <code>www.googleapis.com</code>. The data Google returns is used for that reply and then discarded; Cadence keeps no copy of it.</p>
+            <p>Requests go directly from your device to <code>www.googleapis.com</code> and <code>oauth2.googleapis.com</code>. Google data is shown to you in Cadence and used to send the replies you ask for; it is not used for anything else.</p>
+          </section>
+
+          <section>
+            <h2 id="plan">Plan my day and Anthropic</h2>
+            <p>Plan my day is optional and off until you add your own Anthropic API key in Settings. The key is stored only in your device’s Keychain and is sent only to <code>api.anthropic.com</code>. When you ask for a plan, Cadence sends Anthropic’s Claude, directly from your device and under your own Anthropic account, what you typed or dictated, the titles and times of your events for today and the week, your open reminders, your free time, and, if you connected Forge, a summary of your in-progress and next-up tasks. Event notes and attendee email addresses are never included. The first run shows you exactly what is sent.</p>
+            <p>Coursion Studio never receives this data, and there is no Coursion server in the path. Anthropic processes it under your agreement with Anthropic and its own terms and privacy policy. The plan that comes back is applied to your calendar and reminders only when you press Apply, and Undo removes it. Remove the key in Settings and Plan my day stops sending anything.</p>
+            <p>The Forge connection is an optional link to the Forge app running on the same Mac. It only talks to <code>127.0.0.1</code>, with a token kept in your Keychain, and Cadence reads task names and status from it; code never leaves Forge.</p>
           </section>
 
           <section>
@@ -117,7 +125,7 @@
           <section>
             <h2 id="storage">Where data is kept</h2>
             <ul>
-              <li><strong>Tokens and passwords</strong> — Google and Microsoft OAuth tokens and your iCloud app-specific password are stored only in your device’s Keychain under the service <code>com.coursion.cadence</code>. They are never logged, never displayed, and only ever sent to the provider they belong to.</li>
+              <li><strong>Tokens and passwords</strong> — Google and Microsoft OAuth tokens and your iCloud app-specific password are stored only in your device’s Keychain under the service <code>com.coursion.cadence</code>. They are never logged, never displayed, and only ever sent to the provider they belong to. If iCloud Keychain is on, Apple can sync them between your own devices so an account is set up once; Coursion Studio cannot read them. Your Anthropic key and Forge token stay in the Keychain too.</li>
               <li><strong>Calendar data</strong> — stays in the system calendar database where it already lives. To feed widgets, Cadence writes a small summary of upcoming meetings into its own app group container on the same device.</li>
               <li><strong>Pending replies</strong> — after you answer, Cadence remembers the answer locally until your calendar confirms it, so it can show “sent”, offer Undo or retry.</li>
               <li><strong>Notifications</strong> — join reminders and the daily brief are scheduled locally by the system; they do not pass through any server of ours.</li>
@@ -132,7 +140,7 @@
           <section>
             <h2 id="agents">Agents, the command line and Shortcuts</h2>
             <p>The Mac app can run a local server for AI agents (the Model Context Protocol) and for the <code>cadence</code> command line. It listens on <code>127.0.0.1</code> only, so nothing outside your Mac can reach it, and every request needs a token kept in your Keychain. Agents can read your schedule; replying on your behalf stays off until you turn it on in Settings → Agents. Shortcuts, Siri and the Focus filter use Apple’s App Intents on your device. Automations that run a Shortcut when a meeting starts or ends are off until you turn them on, and pass the Shortcut the event’s identifier only.</p>
-            <p>When you connect an agent of your choosing, what it does with the answers Cadence gives it is governed by that agent’s own terms. Cadence does not send your data to any AI service itself.</p>
+            <p>When you connect an agent of your choosing, what it does with the answers Cadence gives it is governed by that agent’s own terms. Cadence itself sends data to an AI service only through Plan my day, described above, and only when you have added your own Anthropic key.</p>
           </section>
 
           <section>
@@ -141,7 +149,7 @@
               <li>No Coursion server: none of your calendar data, tokens or replies passes through us.</li>
               <li>No analytics, tracking or advertising SDKs, and no profile of you.</li>
               <li>No sale, rental or sharing of your data with anyone.</li>
-              <li>No use of your calendar data to train AI models.</li>
+              <li>No use of your calendar data to train AI models. Cadence does not train models, and it does not allow Google user data to be used to train any.</li>
               <li>No access to your contacts, mail or files.</li>
             </ul>
             <p>If you have chosen to share crash reports with app developers in your device’s settings, Apple may pass anonymous crash reports for Cadence to us. You control that in System Settings or Settings on iPhone, under Privacy &amp; Security → Analytics &amp; Improvements.</p>
