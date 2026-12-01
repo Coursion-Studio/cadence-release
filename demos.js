@@ -169,8 +169,8 @@
   KINDS.accounts = (el, ctl) => {
     const row = (p, logo, name, mail) => `<div class="ac-row" data-p="${p}"><i class="ac-logo ${logo}">${logo === "g" ? "G" : logo === "i" ? "☁︎" : ""}</i><div><b>${name}</b><small>${mail}</small></div><button type="button" class="ac-btn" tabindex="-1">Connect</button><span class="ac-st busy"><i class="spin"></i><span>Signing in…</span></span><span class="ac-st on"><i class="dot"></i><span>Replies via ${name}</span></span></div>`;
     el.innerHTML = `<div class="dm-card"><span class="dm-kick">Accounts</span>
-      ${row("google", "g", "Google", "mira@northwind.co")}
-      ${row("ms", "m", "Microsoft 365", "mira@contoso.com")}
+      ${row("google", "g", "Google", "example@coursion.studio")}
+      ${row("ms", "m", "Microsoft 365", "team@coursion.studio")}
       <div class="ac-row" data-s="on"><i class="ac-logo i">☁︎</i><div><b>iCloud</b><small>On this Mac</small></div><span class="ac-st on"><i class="dot"></i><span>Connected</span></span></div>
       <div class="ac-row"><i class="ac-logo plus">+</i><div><b>Add account</b><small>Fastmail, Nextcloud, any CalDAV</small></div></div></div>${CURSOR}`;
     const rows = ["google", "ms"].map((p) => el.querySelector(`[data-p="${p}"]`));
