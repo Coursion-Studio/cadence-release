@@ -6,7 +6,42 @@
     <description>Updates for Cadence, the calendar for work and life from Coursion.</description>
     <language>en</language>
   
+    
     <item>
+      <title>Version 2.0.0</title>
+      <pubDate>Sun, 06 Dec 2026 12:28:51 +0300</pubDate>
+      <sparkle:version>74</sparkle:version>
+      <sparkle:shortVersionString>2.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Cadence 2.0 plans your day with you. Say what needs doing; Cadence puts the important things into your free time and sorts the rest.</p>
+<h5>Plan my day</h5>
+<ul>
+<li><strong>One field, everything at once</strong> — Press ⌃⌥D from anywhere, or pick Plan my day in the menu bar panel or the notch, then type or dictate what needs doing.</li>
+<li><strong>A plan you can reshape</strong> — Blocks land in your free time; the rest goes to Today, This week or Later with a reason. Drag, resize, untick or ask for a change.</li>
+<li><strong>Dictation that keeps every word</strong> — Dictation in Plan my day keeps everything you said, even after a pause, and adds to what you typed until you stop or press Plan.</li>
+<li><strong>Plan grows out of the mic</strong> — Plan grows out of the mic and tells you how many things it will place. Tap it mid-sentence to stop dictating and plan in one go.</li>
+</ul>
+<h5>Private by design</h5>
+<ul>
+<li><strong>Your key, your model</strong> — Claude plans through your own Anthropic key, kept in the Keychain. The first run shows exactly what is sent.</li>
+</ul>
+<h5>Through the day</h5>
+<ul>
+<li><strong>One Apply, one Undo</strong> — Blocks become events and the rest become reminders. Undo removes them all.</li>
+<li><strong>Plan my day on iPhone</strong> — A Plan row on Today, Plan my day on a free day, and “Plan my day” with Siri. Say it, review it as a sheet, and long-press any item to move it.</li>
+<li><strong>Plan my day is always one tap away</strong> — On iPhone Today, a Plan row sits at the top whatever the day looks like, and once a plan exists the strip always opens it.</li>
+<li><strong>Today&#x27;s plan and an evening check-in</strong> — The panel and the notch show the next block and your progress; in the evening one tap moves what&#x27;s left.</li>
+<li><strong>Settings on iPhone, on one page</strong> — Palette, material, your week and the two alerts you touch most are set right on the page, with search under the title. Plan settings open from the gear in the Plan sheet, and calendar switches sit in the Calendar tab&#x27;s ⋯ menu.</li>
+</ul>
+<h5>Calendars, simplified</h5>
+<ul>
+<li><strong>Sign in and you&#x27;re done</strong> — Accounts shows each account&#x27;s state in one line: Syncing…, then its calendars and replies ready. When a new account&#x27;s events arrive, Today says so.</li>
+<li><strong>One switch per calendar</strong> — Calendars is one list grouped by account, everything on. Switch one off and it hides everywhere and sinks into Hidden.</li>
+<li><strong>Sets that make themselves</strong> — All, then one set per account, with ⌘⇧1, ⌘⇧2 and on. Custom sets live under More options.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Coursion-Studio/cadence-release/releases/download/v2.0.0/Cadence-2.0.0.dmg" type="application/octet-stream" sparkle:edSignature="Mcqn3amWGdf57xQM77bw6TVJODEkvSDJlFsJobzu35C+Yru27HJ+8+AFom3R12OV8kRFHsguyGMT/qPcrp7RCw==" length="18269541" />
+    </item>
+<item>
       <title>Version 1.2.0</title>
       <pubDate>Sun, 15 Nov 2026 15:50:28 +0300</pubDate>
       <sparkle:version>59</sparkle:version>
