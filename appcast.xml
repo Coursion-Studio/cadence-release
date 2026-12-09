@@ -7,7 +7,37 @@
     <language>en</language>
   
     
+    
     <item>
+      <title>Version 2.1.0</title>
+      <pubDate>Wed, 09 Dec 2026 15:56:46 +0300</pubDate>
+      <sparkle:version>78</sparkle:version>
+      <sparkle:shortVersionString>2.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Cadence 2.1 understands reminders and alerts as you type, invites people to your events, and puts Plan my day in plain sight on the Mac.</p>
+<h5>Add things faster</h5>
+<ul>
+<li><strong>Alerts and reminders in one line</strong> — &quot;Physio at 13:00, remind me 1 and 2 hours before&quot; becomes an event with two alerts; &quot;remind me to call the bank at 4&quot; becomes a reminder. One tap flips between them.</li>
+<li><strong>Straight to what you added</strong> — Quick Add closes and shows the new item, with Undo for a few seconds.</li>
+</ul>
+<h5>Invite people</h5>
+<ul>
+<li><strong>Guests on your events</strong> — Add people from recent meetings or by address; Cadence sends the invites from your Google account and shows who has replied.</li>
+<li><strong>Share Cadence</strong> — Send a friend the link, or show a QR code to whoever is next to you, from Settings → About or the Cadence menu.</li>
+</ul>
+<h5>A clearer Mac window</h5>
+<ul>
+<li><strong>Plan my day in the sidebar</strong> — The top of the sidebar shows your plan for today and opens Plan my day in one click.</li>
+<li><strong>Calmer toolbar and panel</strong> — One set of icons with tooltips, a + menu for New Event, Find a Time and Plan my day, and an Open Cadence button in the menu bar panel.</li>
+<li><strong>Accounts on one line</strong> — Each account shows its provider and a short address; hover for the full one.</li>
+</ul>
+<h5>Easier to read</h5>
+<ul>
+<li><strong>Widgets you can read in every theme</strong> — Widget text, times and headers now always contrast with their background, in light and dark, with Increase Contrast, and on tinted and clear Home Screens.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Coursion-Studio/cadence-release/releases/download/v2.1.0/Cadence-2.1.0.dmg" type="application/octet-stream" sparkle:edSignature="MSah0ngvYBFHASPZS1YivqzjE0ukLS0jMx2mAZCqOCraxWDYcfelDKsYbyyrPPs/nEQFvsvi3IZyKpqu1yCrBg==" length="19143108" />
+    </item>
+<item>
       <title>Version 2.0.0</title>
       <pubDate>Sun, 06 Dec 2026 12:28:51 +0300</pubDate>
       <sparkle:version>74</sparkle:version>
