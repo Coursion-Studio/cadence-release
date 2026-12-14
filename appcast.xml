@@ -8,7 +8,30 @@
   
     
     
+    
     <item>
+      <title>Version 2.1.1</title>
+      <pubDate>Mon, 14 Dec 2026 13:41:17 +0300</pubDate>
+      <sparkle:version>80</sparkle:version>
+      <sparkle:shortVersionString>2.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Cadence 2.1.1 makes Plan my day say exactly what went wrong, and repairs request problems by itself.</p>
+<h5>Clearer answers</h5>
+<ul>
+<li><strong>Out of credits, said plainly</strong> — When your Anthropic account has run out of credits, Plan my day says so and offers Add credits, which opens your billing page.</li>
+<li><strong>Model unavailable</strong> — If your key can&#x27;t reach the chosen model, Plan my day tells you to switch it in Settings → Plan instead of guessing.</li>
+</ul>
+<h5>Fixed on its own</h5>
+<ul>
+<li><strong>Request problems repaired</strong> — If Anthropic rejects how a plan request is built, Cadence sends it again in a simpler form before giving up.</li>
+</ul>
+<h5>Details that help</h5>
+<ul>
+<li><strong>Anthropic&#x27;s own words</strong> — Any other refusal shows Anthropic&#x27;s message, and the shorter-note advice appears only when the note really is too long.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Coursion-Studio/cadence-release/releases/download/v2.1.1/Cadence-2.1.1.dmg" type="application/octet-stream" sparkle:edSignature="Zc2CSRM1FnZEGM/P2HiFRTRJgDHHGA6OsFrqiiyHMbJUmWEkUf56GdRqMjclBlt7HEwbOGV9THbmYAzUqlgkAw==" length="19158265" />
+    </item>
+<item>
       <title>Version 2.1.0</title>
       <pubDate>Wed, 09 Dec 2026 15:56:46 +0300</pubDate>
       <sparkle:version>78</sparkle:version>
