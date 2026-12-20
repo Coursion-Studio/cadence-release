@@ -9,7 +9,29 @@
     
     
     
+    
     <item>
+      <title>Version 2.1.3</title>
+      <pubDate>Sun, 20 Dec 2026 12:25:12 +0300</pubDate>
+      <sparkle:version>83</sparkle:version>
+      <sparkle:shortVersionString>2.1.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Cadence 2.1.3 gives Plan my day a waiting screen that shows what it read and how long Claude has been working.</p>
+<h5>Waiting, in view</h5>
+<ul>
+<li><strong>Watch it think</strong> — While Claude plans, an orb holds the screen and what Cadence read ticks in beneath it, with an honest clock for how long the request has run.</li>
+</ul>
+<h5>Honest about time</h5>
+<ul>
+<li><strong>Taking longer, said so</strong> — Past 25 seconds the screen tells you a long note can take a minute, so a slow plan never looks stuck.</li>
+</ul>
+<h5>Smoother arrival</h5>
+<ul>
+<li><strong>The plan rises in</strong> — The orb shrinks away and your plan rises into place, or simply fades in with Reduce Motion on.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Coursion-Studio/cadence-release/releases/download/v2.1.3/Cadence-2.1.3.dmg" type="application/octet-stream" sparkle:edSignature="1pabr9V50kIwkiyFO8djOnFmRGwB0BVwTwpVrYch4CsL3g4B4W/qbrpm1Rf0n/SZ39I5ZguBaRtGyx6jhCq2BA==" length="19234430" />
+    </item>
+<item>
       <title>Version 2.1.1</title>
       <pubDate>Mon, 14 Dec 2026 13:41:17 +0300</pubDate>
       <sparkle:version>80</sparkle:version>
