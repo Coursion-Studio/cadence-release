@@ -10,7 +10,29 @@
     
     
     
+    
     <item>
+      <title>Version 2.2.0</title>
+      <pubDate>Wed, 23 Dec 2026 01:07:28 +0300</pubDate>
+      <sparkle:version>85</sparkle:version>
+      <sparkle:shortVersionString>2.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Cadence 2.2.0 puts Plan my day at the top of the Mac sidebar, with your whole day and its free time right under it.</p>
+<h5>Plan my day, up front</h5>
+<ul>
+<li><strong>A card that keeps up</strong> — The sidebar now opens with Plan my day: how much time is free, how long Claude has been planning, and which block you are in once the plan is set.</li>
+</ul>
+<h5>Today at a glance</h5>
+<ul>
+<li><strong>See the free time</strong> — Today&#x27;s meetings run down the sidebar with the free gaps lit in between, and your plan drops into those gaps when you add it.</li>
+</ul>
+<h5>Sets in the toolbar</h5>
+<ul>
+<li><strong>One menu for calendar sets</strong> — Switch sets from the toolbar and hide single calendars there too, even with the sidebar hidden.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Coursion-Studio/cadence-release/releases/download/v2.2.0/Cadence-2.2.0.dmg" type="application/octet-stream" sparkle:edSignature="z+Yu9+7YmxN3qTR3kHqFNx0ia1HSqfMPICbrrvVVfzzC4mpCD1/U4WbiIYzQxnN0OTQc5DL6S+7hSr3YgnX3BQ==" length="19463408" />
+    </item>
+<item>
       <title>Version 2.1.3</title>
       <pubDate>Sun, 20 Dec 2026 12:25:12 +0300</pubDate>
       <sparkle:version>83</sparkle:version>
